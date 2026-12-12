@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Text Away — a personal helper you text</title>
+<meta name="description" content="Text one number. Get things done. It remembers you.">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--ink:#eef1ff;--mut:#9aa6cc;--acc:#5eead4;--acc2:#818cf8}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#26306b,transparent),var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:48px 20px 72px}
+.badge{display:inline-block;padding:6px 12px;border:1px solid #33407a;border-radius:999px;color:var(--acc);font-size:13px;letter-spacing:.04em}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.02;margin:18px 0 14px}h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:19px;color:var(--mut);max-width:620px;line-height:1.55}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;margin-top:36px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid #232c52;border-radius:20px;padding:22px}
+.card h3{margin:0 0 8px}.card p{color:var(--mut);line-height:1.55;margin:6px 0}
+.num{font-size:26px;font-weight:700;color:var(--acc);word-break:break-word}
+ol{color:var(--mut);line-height:1.7;padding-left:20px}code{background:#0b1020;padding:2px 7px;border-radius:6px;color:var(--acc)}
+.phone{background:#0a0e1c;border:1px solid #2a3464;border-radius:34px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.phone .bar{text-align:center;color:var(--mut);font-size:13px;padding:4px 0 12px;border-bottom:1px solid #1c2447}
+#log{height:360px;overflow-y:auto;padding:14px 4px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 14px;border-radius:20px;line-height:1.45;white-space:pre-wrap;font-size:15px}
+.me{align-self:flex-end;background:#2563eb;color:#fff;border-bottom-right-radius:6px}
+.bot{align-self:flex-start;background:#222b4d;border-bottom-left-radius:6px}
+.row{display:flex;gap:8px}input{flex:1;background:#141b33;border:1px solid #2a3464;color:var(--ink);border-radius:999px;padding:12px 16px;font-size:15px;outline:none}
+button{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#08101f;font-weight:700;border-radius:999px;padding:12px 20px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{background:#141b33;border:1px solid #2a3464;color:var(--mut);font-weight:400;padding:8px 12px;font-size:13px}
+#mem{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.6;word-break:break-word}
+footer{color:#5f6b96;font-size:13px;margin-top:44px;line-height:1.7}
+</style></head><body><div class="wrap">
+<span class="badge">NERDCONF Merry Shipmas · Linq “One Text Away”</span>
+<h1>Help is <span>one text away.</span></h1>
+<p class="lede">No app, no account, no password. Text one number and a personal helper gets things done — keeps your to-dos, plans your weekend, recommends what you'll actually like — and <b style="color:var(--ink)">remembers you</b> next time, even after a restart.</p>
+<div class="grid">
+<div>
+  <div class="card"><h3>📱 Text it</h3><div class="num" id="num">{{TEXT_NUMBER}}</div>
+  <p>Works over iMessage, RCS and SMS via Linq. First text can be anything — try <code>Hi, I'm Alex and I love ramen. Remind me to book flights.</code></p></div>
+  <div class="card" style="margin-top:16px"><h3>How the demo flows</h3><ol>
+    <li>Introduce yourself + one preference → it's saved to long-term memory (Shelled).</li>
+    <li>Give it a job: <code>remind me to…</code>, <code>plan my Saturday</code>, <code>recommend dinner</code> — completed in the thread, reasoning on Nebius AI Cloud.</li>
+    <li>Come back later (or restart the server) and text <code>what do you remember?</code> — it greets you by name, with your preferences and open to-dos.</li></ol></div>
+  <div class="card" style="margin-top:16px"><h3>Built with</h3>
+  <p><b>Linq</b> Partner API for iMessage/RCS/SMS · <b>Shelled AI</b> long-term memory · <b>Nebius AI Cloud</b> inference. Judges: the simulator on the right runs the exact same brain as the texting number — no phone needed.</p></div>
+</div>
+<div class="phone"><div class="bar">💬 One Text Away · simulator</div>
+  <div id="log"></div>
+  <div class="row"><input id="in" placeholder="Text the helper…" autocomplete="off"><button id="send">Send</button></div>
+  <div class="chips">
+    <button class="chip">Hi, I'm Alex and I love ramen</button>
+    <button class="chip">Remind me to book flights to Tokyo</button>
+    <button class="chip">Plan my Saturday</button>
+    <button class="chip">What do you remember?</button>
+    <button class="chip">List</button>
+  </div>
+  <div id="mem"></div>
+</div></div>
+<footer>Memory is keyed by phone number and written before every reply, so a restart never loses you. Text STOP anytime to opt out. Demo build for Merry Shipmas — deadline 20 Dec 2026.</footer>
+</div>
+<script>
+let phone = localStorage.getItem('ota-phone');
+if(!phone){ phone = '+1555' + Math.floor(1000000 + Math.random()*9000000); localStorage.setItem('ota-phone', phone); }
+const log = document.getElementById('log'), input = document.getElementById('in'), mem = document.getElementById('mem');
+function bubble(text, cls){ const d=document.createElement('div'); d.className='msg '+cls; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+async function send(text){
+  text=(text||input.value).trim(); if(!text) return; input.value=''; bubble(text,'me');
+  try{
+    const r = await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,message:text})});
+    const j = await r.json();
+    bubble(j.reply || '(opted out — text START to resume)','bot');
+    const p=j.memory||{}; const open=(p.todos||[]).filter(t=>!t.done).map(t=>t.text);
+    mem.textContent = '🧠 Remembered for '+phone+': ' + [p.name&&('name: '+p.name), p.preferences?.length&&('likes: '+p.preferences.join(', ')), open.length&&('to-dos: '+open.join('; '))].filter(Boolean).join(' · ') + ' — reload the page or restart the server; it still knows.';
+  }catch(e){ bubble('Network hiccup — try again.','bot'); }
+}
+document.getElementById('send').onclick=()=>send();
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>send(c.textContent));
+fetch('/health').then(r=>r.json()).catch(()=>fetch('/api/health').then(r=>r.json())).then(j=>{
+  if(j && j.textNumber) document.getElementById('num').textContent=j.textNumber;
+}).catch(()=>{});
+bubble("Hi! I'm One Text Away 👋 Tell me your name and something you like — or give me a job like “remind me to buy milk”.",'bot');
+</script></body></html>

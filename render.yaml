@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: one-text-away
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: PUBLIC_TEXT_NUMBER
+        sync: false
+      - key: LINQ_PARTNER_TOKEN
+        sync: false
+      - key: LINQ_WEBHOOK_SECRET
+        sync: false
+      - key: SHELLED_API_KEY
+        sync: false
+      - key: SHELLED_API_BASE
+        sync: false
+      - key: NEBIUS_API_KEY
+        sync: false

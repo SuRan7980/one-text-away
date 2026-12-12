@@ -60,11 +60,15 @@ async function sendText({ to, chatId, text }) {
   if (!token) { console.log(`[linq:simulated] -> ${to}: ${text}`); return { simulated: true }; }
   const url = chatId ? `${BASE}/chats/${chatId}/messages` : `${BASE}/messages`;
   const body = chatId
-    ? { parts: [{ type: 'text', value: text }] }
+    ? { message: { parts: [{ type: 'text', value: text }] } }
     : { to: [to], message: { parts: [{ type: 'text', value: text }] } };
   const res = await fetch(url, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'Idempotency-Key': require('crypto').randomUUID(),
+    },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(10000),
   });

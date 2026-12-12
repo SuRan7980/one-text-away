@@ -27,7 +27,19 @@ async function webhook(rawBody, headers) {
   if (!inbound) return { status: 200, json: { ignored: payload.event_type || 'unknown' } };
   const { reply, meta } = await handleMessage(inbound.from, inbound.text);
   let sent = null;
-  if (reply) sent = await sendText({ to: inbound.from, chatId: inbound.chatId, text: reply });
+  if (reply) {
+    try {
+      sent = await sendText({ to: inbound.from, chatId: inbound.chatId, text: reply });
+    } catch (err) {
+      console.error(`[webhook] chat reply failed: ${err.message}`);
+      try {
+        sent = await sendText({ to: inbound.from, chatId: null, text: reply });
+      } catch (err2) {
+        console.error(`[webhook] direct send failed: ${err2.message}`);
+        sent = { error: err2.message };
+      }
+    }
+  }
   return { status: 200, json: { ok: true, replied: Boolean(reply), meta, sent } };
 }
 

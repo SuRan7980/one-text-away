@@ -35,11 +35,11 @@ footer{color:#5f6b96;font-size:13px;margin-top:44px;line-height:1.7}
   <p>Works over iMessage, RCS and SMS via Linq. First text can be anything — try <code>Hi, I'm Alex and I love ramen. Remind me to book flights.</code></p>
   <p>Just browsing on the web? No phone needed — <button id="cta" style="padding:8px 16px">Try the simulator →</button> <span style="font-size:13px">(any “reply YES/START” prompt you may see is for texting only)</span></p></div>
   <div class="card" style="margin-top:16px"><h3>How the demo flows</h3><ol>
-    <li>Introduce yourself + one preference → it's saved to long-term memory (Shelled).</li>
-    <li>Give it a job: <code>remind me to…</code>, <code>plan my Saturday</code>, <code>recommend dinner</code> — completed in the thread, reasoning on Nebius AI Cloud.</li>
+    <li>Introduce yourself + one preference → it's saved to long-term memory keyed by your number.</li>
+    <li>Give it a job: <code>remind me to…</code>, <code>plan my Saturday</code>, <code>recommend dinner</code> — completed right in the thread.</li>
     <li>Come back later (or restart the server) and text <code>what do you remember?</code> — it greets you by name, with your preferences and open to-dos.</li></ol></div>
   <div class="card" style="margin-top:16px"><h3>Built with</h3>
-  <p><b>Linq</b> Partner API for iMessage/RCS/SMS · <b>Shelled AI</b> long-term memory · <b>Nebius AI Cloud</b> inference. Judges: the simulator on the right runs the exact same brain as the texting number — no phone needed.</p></div>
+  <p><b>Linq</b> Partner API for iMessage/RCS/SMS · per-number long-term memory · zero-dependency Node service (Shelled/Nebius adapters built in, pending sponsor keys). Judges: the simulator on the right runs the exact same brain as the texting number — no phone needed.</p></div>
 </div>
 <div class="phone" id="sim"><div class="bar">💬 One Text Away · simulator</div>
   <div id="log"></div>

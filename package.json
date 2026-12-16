@@ -2,7 +2,7 @@
   "name": "one-text-away",
   "version": "0.1.0",
   "private": true,
-  "description": "One Text Away — a personal helper you text (Linq + Shelled memory + Nebius inference). Merry Shipmas build.",
+  "description": "One Text Away — a personal helper you text (Linq Partner API, built-in memory + rule engine). Merry Shipmas build.",
   "engines": { "node": ">=18" },
   "scripts": {
     "start": "node server.js",
